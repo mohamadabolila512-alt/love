@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مفاجأة خاصة ❤️</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at center,#8b0000 0%,#3a0008 60%,#160003 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;font-family:'Cairo',sans-serif;color:#fff;overflow:hidden;position:relative}
+.heart-bg{position:absolute;bottom:-50px;color:#ff2a55;font-size:24px;animation:floatUp linear infinite;opacity:.85;pointer-events:none;text-shadow:0 0 12px rgba(255,42,85,.8)}
+@keyframes floatUp{0%{transform:translateY(0) scale(.8) rotate(0deg);opacity:0}15%{opacity:.9}100%{transform:translateY(-110vh) scale(1.4) rotate(360deg);opacity:0}}
+.card{background:rgba(45,0,10,.82);backdrop-filter:blur(12px);border:2px solid rgba(255,77,109,.5);border-radius:24px;padding:32px 24px;max-width:440px;width:90%;text-align:center;box-shadow:0 15px 50px rgba(255,0,55,.45);z-index:10}
+.big-heart{font-size:62px;display:inline-block;animation:beat 1s infinite alternate;filter:drop-shadow(0 0 18px #ff1e56)}
+@keyframes beat{from{transform:scale(1)}to{transform:scale(1.18)}}
+h1{font-size:1.75rem;font-weight:900;margin:10px 0;color:#ffccd5}
+p{font-size:1.05rem;line-height:1.7;color:#ffb3c1;margin-bottom:22px}
+.btn{background:linear-gradient(45deg,#ff0a54,#ff477e);color:#fff;border:none;padding:14px 30px;font-size:1.1rem;font-weight:800;font-family:'Cairo',sans-serif;border-radius:50px;cursor:pointer;box-shadow:0 8px 25px rgba(255,10,84,.5);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 30px rgba(255,10,84,.75)}
+.surprise-box{display:none;margin-top:10px;animation:popIn .45s ease forwards}
+@keyframes popIn{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}
+.surprise-box img{width:210px;height:250px;object-fit:cover;border-radius:18px;border:3px solid #ff4d6d;box-shadow:0 8px 25px rgba(255,0,55,.5);margin-bottom:14px}
+.surprise-text{font-size:1.5rem;font-weight:900;color:#fff0f3;text-shadow:0 2px 10px rgba(255,10,84,.8);margin-bottom:8px}
+.sub-text{font-size:1.1rem;font-weight:700;color:#ffb3c1;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="introSection">
+    <div class="big-heart">❤️</div>
+    <h1>أهلاً بيك في نادي القلوب الحمرا!</h1>
+    <p>بما إنك فتحت اللينك ده، فإنت رسمياً معزوم تقضي ليلة حلوة وسهرة رايقة ومميزة على حساب صاحب اللينك! ✨❤️</p>
+    <button class="btn" onclick="showSurprise()">اضغط لتأكيد الحجز ❤️</button>
+  </div>
+  <div class="surprise-box" id="surpriseBox">
+    <img src="photo.jpeg" alt="صورة المفاجأة">
+    <div class="surprise-text">هو ده الموجود 😂❤️</div>
+    <div class="sub-text">إحنا عارفين إن ده مش مقامك بس، لكن هو كده جميل ✨</div>
+  </div>
+</div>
+<script>
+function showSurprise(){
+  document.getElementById('introSection').style.display='none';
+  document.getElementById('surpriseBox').style.display='block';
+  for(let i=0;i<25;i++)createHeart();
+}
+function createHeart(){
+  const h=document.createElement('div');
+  h.classList.add('heart-bg');
+  const ic=['❤️','💖','💕','💗','💘'];
+  h.textContent=ic[Math.floor(Math.random()*ic.length)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(Math.random()*22+18)+'px';
+  h.style.animationDuration=(Math.random()*3+3)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(createHeart,350);
+</script>
+</body>
+</html>
